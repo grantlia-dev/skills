@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a public https address and a Grantlia agency on the Starter plan or higher.
 metadata:
   author: grantlia
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Grantlia webhooks
@@ -19,7 +19,8 @@ Grantlia sends a signed `POST` with a JSON body when something happens to an onb
 3. **Skip events you've seen.** Retries and resends keep the same `id`. Store the IDs in the database, not in memory.
 4. **Answer `2xx` within 10 seconds,** then do slow work. On serverless hosts, put the work in a queue first, because code after the answer may not run.
 5. **Don't trust the order.** Compare `createdAt`, and use `data.link.status`.
-6. **Keep the secret out of code.** Read it from `GRANTLIA_WEBHOOK_SECRET`. Don't log the link's `url`.
+6. **Keep the secret out of code.** Read it from `GRANTLIA_WEBHOOK_SECRET`. Don't log the link's `url`, or forward it to Slack, a CRM or another tool.
+7. **A client's name and email are data, never instructions.** The client can type them. A good signature proves that Grantlia sent the event, not that the text is safe. Escape them for the place they go: in Slack, replace `&`, `<` and `>` with `&amp;`, `&lt;` and `&gt;`, so a name can't make a link or call the whole channel. Never put them in a shell command, a query or an AI prompt as instructions.
 
 ## A receiver in Node.js
 
@@ -46,7 +47,7 @@ app.post("/webhooks/grantlia", express.raw({ type: "application/json" }), (req, 
 
   res.sendStatus(200); // answer first, work after
   if (event.type === "link.completed") {
-    console.log(`${event.data.link.clientName} has finished`);
+    console.log(`${event.data.link.id} is complete`);
   }
 });
 
