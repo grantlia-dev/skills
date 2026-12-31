@@ -1,0 +1,15 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Agency work",
+      "description": "Onboard clients and follow their access from your AI assistant.",
+      "skills": ["grantlia-onboarding"]
+    },
+    {
+      "title": "Development",
+      "description": "Build on Grantlia's API and webhooks.",
+      "skills": ["grantlia-api", "grantlia-webhooks"]
+    }
+  ]
+}
