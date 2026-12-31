@@ -1,7 +1,5 @@
 # Grantlia skills
 
-[![skills.sh](https://skills.sh/b/grantlia-dev/skills)](https://skills.sh/grantlia-dev/skills)
-
 Skills that teach AI agents to work with [Grantlia](https://grantlia.com): one onboarding link that collects a client's access to ad, analytics, social, e-commerce, DNS and CRM accounts.
 
 ```sh
